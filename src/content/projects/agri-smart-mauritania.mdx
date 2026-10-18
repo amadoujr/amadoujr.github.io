@@ -1,60 +1,38 @@
 ---
 title: "Agri-Smart Mauritania"
 emoji: "🌱"
-tagline: "Système d'irrigation intelligent pour l'agriculture mauritanienne. Recommandations basées sur des calculs scientifiques d'évapotranspiration et la météo temps réel."
+tagline: "Plateforme web d'aide à l'irrigation : météo, calculs agronomiques explicables et suivi des parcelles. Pilote terrain en préparation."
 category: "Produit"
-status: "Produit"
+status: "En cours"
 period: "2025 — en développement"
 context: "Personnel"
-role: "Founder · Full Stack"
-tech: ["Python", "Streamlit", "Open-Meteo API", "FastAPI", "PostgreSQL"]
+role: "Conception produit et développement"
+tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Open-Meteo", "Vercel", "Render"]
 featured: false
-order: 15
+order: 6
 ---
 
-## Vision
+## Objectif
 
-Aider les agriculteurs mauritaniens à **optimiser l'irrigation** dans un contexte de stress hydrique croissant. Beaucoup d'eau gaspillée par manque de données et d'outils adaptés au terrain (climat saharien, cultures locales, ressources limitées).
+Aider les agriculteurs et les techniciens à déterminer quand irriguer et quel volume d'eau apporter par parcelle, en commençant par Rosso, Boghé et Kaédi en Mauritanie.
 
-> ⚠️ Ce projet est en cours de développement en vue d'une commercialisation. Cette page présente le produit et ses choix techniques sans exposer l'implémentation propriétaire.
+## Plateforme actuelle
 
-## Ce que fait Agri-Smart
+- Gestion des parcelles et recommandations quotidiennes, avec prévisions sur sept jours.
+- Météo Open-Meteo, coefficients culturaux Kc et paramètres de sol et d'irrigation.
+- Catalogue de 18 cultures et références variétales CNRADA.
+- Authentification par code email, organisations et rôles avec Supabase RLS.
+- Interfaces français, arabe et Pulaar ; lecture vocale FR/AR selon les voix du navigateur.
+- Journal des arrosages et retours agronomiques dans le code ; les derniers ajouts nécessitent leur migration et leur redéploiement.
 
-**Recommandations d'irrigation personnalisées** basées sur :
+## Comment fonctionne le calcul
 
-- 🌤️ **Données météo temps réel** (Open-Meteo API — forecast et historique)
-- 🧮 **Calculs scientifiques d'évapotranspiration de référence (ETo)** via la méthode **Penman-Monteith FAO-56**
-- 🌱 **Base de données des cultures locales** (riz, maïs, tomate, oignon, dattier…) avec coefficients culturaux Kc par stade de croissance
-- 💧 **Propriétés du sol** et conditions locales
+Le moteur estime le besoin de la culture avec **ETc = ETo × Kc**, puis tient compte de la pluie et de l'efficience d'irrigation. Les routes utilisent l'ETo fournie par la météo. Un calculateur Python Penman-Monteith FAO-56 est également présent et comparé numériquement à Open-Meteo.
 
-L'utilisateur saisit sa parcelle, sa culture et son stade phénologique. Le système retourne : **combien d'eau, quand, pourquoi**.
+Le cœur actuel repose sur des calculs agronomiques explicables. Le diagnostic par IA, les capteurs exploités par le moteur et l'application mobile native restent des évolutions possibles.
 
-## Pourquoi Penman-Monteith FAO-56 ?
+## Architecture et état
 
-C'est la méthode de référence FAO pour calculer l'ETo. Elle prend en compte température, humidité, vent, rayonnement solaire — donc beaucoup plus précise que les modèles empiriques simples. Adapté au climat saharien.
+Frontend **Next.js sur Vercel**, API **FastAPI sur Render**, authentification et données **Supabase/PostgreSQL**. Plateforme en ligne selon l'état documenté du projet ; pilote terrain en préparation.
 
-## Stack technique
-
-| Composant | Choix |
-|---|---|
-| Frontend MVP | Streamlit (itération rapide, public technique) |
-| Backend | FastAPI |
-| DB | PostgreSQL |
-| Source météo | Open-Meteo (gratuit, fiable, mondial) |
-| Hébergement | À définir (Railway / VPS) |
-
-## Roadmap
-
-- [x] Récupération données météo Open-Meteo
-- [x] Calcul ETo (Penman-Monteith FAO-56)
-- [x] Base cultures mauritaniennes (V1)
-- [x] Moteur de recommandations d'irrigation
-- [x] UI Streamlit V1
-- [ ] API REST FastAPI
-- [ ] Historique & analytics par parcelle
-- [ ] Version mobile-first (terrain)
-- [ ] Pilote terrain Mauritanie
-
-## Pourquoi ce projet me tient à cœur
-
-Lien personnel avec la Mauritanie + conviction que l'IA et la data ont un impact réel et concret quand elles sont appliquées à des problèmes terrain — pas seulement aux SaaS B2B.
+La météo est disponible par ville et les paramètres nécessitent une calibration locale. Les économies d'eau et les effets sur les récoltes restent à mesurer. La comparaison numérique d'ETo ne constitue pas une validation des doses sur le terrain.

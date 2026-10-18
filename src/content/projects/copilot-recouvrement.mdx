@@ -1,0 +1,34 @@
+---
+title: "Copilote de recouvrement bancaire"
+emoji: "🏦"
+tagline: "Prototype métier : suivi des dossiers, imports Excel/CSV, promesses de paiement et assistant conversationnel avec sources."
+category: "Produit"
+status: "En cours"
+period: "2026 — en cours"
+context: "Personnel"
+role: "Conception produit et développement"
+tech: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "OpenRouter"]
+featured: false
+order: 7
+---
+
+## Le problème exploré
+
+Rassembler les informations nécessaires à la préparation d'un dossier de recouvrement et au suivi des engagements. Le besoin et la valeur métier restent à confirmer avec les équipes concernées.
+
+## Prototype réalisé
+
+- Dossiers, échéances, montants impayés, recherche et vue portefeuille.
+- Imports Excel/CSV avec aperçu et validation avant confirmation.
+- Historique des actions et création/clôture des promesses de paiement, persistés dans PostgreSQL.
+- Rôles gestionnaire, responsable et administrateur, avec périmètres d'accès distincts.
+- Interface français, arabe RTL et anglais.
+- Chat de portefeuille ou de dossier avec sources et outils en lecture ; mode local sans clé et connecteur OpenRouter configurable.
+
+## Choix d'architecture
+
+Les calculs financiers sont effectués par le code métier. L'assistant aide à consulter l'information ; il ne décide pas des démarches de recouvrement. Backend FastAPI, PostgreSQL via psycopg et migrations SQL, frontend React/TypeScript.
+
+## Statut
+
+**Démonstration sur données fictives.** L'intégration bancaire, le SSO/MFA, l'évaluation du fournisseur IA et l'exploitation de production restent à réaliser. Aucun gain de recouvrement n'est revendiqué.
