@@ -1,0 +1,69 @@
+---
+title: "Bayan · بيان"
+emoji: "📚"
+tagline: "Assistant documentaire trilingue qui répond à partir des documents d’une organisation et cite les passages utilisés."
+category: "Agent IA / LLM"
+status: "En cours"
+period: "2026"
+context: "Personnel"
+role: "Conception et développement"
+tech: ["Python", "FastAPI", "LangChain", "Google Cloud (GCP)", "Vertex AI", "Cloud Run", "Next.js", "Supabase", "Hugging Face", "TypeScript"]
+cardImage: "/projects/bayan/assistant.webp"
+featured: true
+order: -2
+---
+
+## Objectif
+
+Aider les équipes à retrouver une information dans leurs dossiers et à vérifier la réponse en ouvrant le passage cité dans le document d’origine. Bayan propose une interface en français, en arabe et en anglais.
+
+## Démonstration
+
+La vidéo et les captures montrent l’interface de Bayan en français, sur un corpus bancaire fictif.
+
+<video
+  controls
+  playsinline
+  preload="none"
+  poster="/projects/bayan/sources-pdf.webp"
+  aria-label="Démonstration de Bayan sur un corpus bancaire fictif"
+  className="aspect-video w-full rounded-xl bg-black"
+>
+  <source src="/projects/bayan/demonstration.mp4" type="video/mp4" />
+  <a href="/projects/bayan/demonstration.mp4">Ouvrir la vidéo de démonstration</a>
+</video>
+
+### Captures de l’application
+
+Les captures s’ouvrent en taille réelle.
+
+<figure>
+  <a href="/projects/bayan/sources-pdf.webp">
+    <img src="/projects/bayan/sources-pdf.webp" width="2047" height="1053" loading="lazy" alt="Réponse de Bayan et aperçu du PDF utilisé comme source" />
+  </a>
+  <figcaption>Ouvrir le PDF cité pour vérifier la réponse.</figcaption>
+</figure>
+
+<figure>
+  <a href="/projects/bayan/comparaison.webp">
+    <img src="/projects/bayan/comparaison.webp" width="1920" height="951" loading="lazy" alt="Écran de comparaison documentaire de Bayan" />
+  </a>
+  <figcaption>Comparer les informations issues de plusieurs documents.</figcaption>
+</figure>
+
+<figure>
+  <a href="/projects/bayan/politique-ia.webp">
+    <img src="/projects/bayan/politique-ia.webp" width="1556" height="493" loading="lazy" alt="Paramètres de la politique d’utilisation de l’IA dans Bayan" />
+  </a>
+  <figcaption>Définir les règles d’utilisation des documents par l’assistant.</figcaption>
+</figure>
+
+## Recherche documentaire et accès aux sources
+
+Le moteur RAG utilise des embeddings Hugging Face calculés localement pour retrouver les passages pertinents. L’API FastAPI orchestre la recherche et la génération avec LangChain. L’interface Next.js affiche les références à côté de la réponse.
+
+Les règles d’accès de l’organisation déterminent quels documents chaque utilisateur peut consulter. Une autorisation par document contrôle son utilisation pour la génération. Supabase gère l’authentification, les données et le stockage privé des fichiers.
+
+## État du projet
+
+La bêta institutionnelle s’appuie sur Google Cloud. Vertex AI est intégré comme option de génération et Cloud Run est la cible de déploiement documentée. La qualité des réponses sur des corpus métier reste à valider en pilote.

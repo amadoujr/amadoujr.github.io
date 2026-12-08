@@ -29,6 +29,7 @@ const projects = defineCollection({
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
     cover: z.string().optional(),
+    cardImage: z.string().optional(),
     featured: z.boolean().default(false),
     order: z.number().default(100),
   }),

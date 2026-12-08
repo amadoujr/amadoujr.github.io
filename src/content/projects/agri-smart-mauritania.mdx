@@ -1,15 +1,15 @@
 ---
-title: "Agri-Smart Mauritania"
+title: "AgriSmart Mauritania"
 emoji: "🌱"
-tagline: "Plateforme web d'aide à l'irrigation : météo, calculs agronomiques explicables et suivi des parcelles. Pilote terrain en préparation."
+tagline: "Aide à la décision pour les agriculteurs mauritaniens. AgriSmart estime quand irriguer et quel volume d’eau apporter à chaque parcelle."
 category: "Produit"
 status: "En cours"
 period: "2025 — en développement"
 context: "Personnel"
 role: "Conception produit et développement"
 tech: ["Python", "FastAPI", "Next.js", "TypeScript", "Supabase", "PostgreSQL", "Open-Meteo", "Vercel", "Render"]
-featured: false
-order: 6
+featured: true
+order: -1
 ---
 
 ## Objectif
@@ -23,7 +23,6 @@ Aider les agriculteurs et les techniciens à déterminer quand irriguer et quel 
 - Catalogue de 18 cultures et références variétales CNRADA.
 - Authentification par code email, organisations et rôles avec Supabase RLS.
 - Interfaces français, arabe et Pulaar ; lecture vocale FR/AR selon les voix du navigateur.
-- Journal des arrosages et retours agronomiques dans le code ; les derniers ajouts nécessitent leur migration et leur redéploiement.
 
 ## Comment fonctionne le calcul
 
@@ -31,8 +30,10 @@ Le moteur estime le besoin de la culture avec **ETc = ETo × Kc**, puis tient co
 
 Le cœur actuel repose sur des calculs agronomiques explicables. Le diagnostic par IA, les capteurs exploités par le moteur et l'application mobile native restent des évolutions possibles.
 
-## Architecture et état
+## Déploiement et pilote terrain
 
-Frontend **Next.js sur Vercel**, API **FastAPI sur Render**, authentification et données **Supabase/PostgreSQL**. Plateforme en ligne selon l'état documenté du projet ; pilote terrain en préparation.
+La version déployée utilise **Next.js sur Vercel**, une API **FastAPI sur Render** et **Supabase/PostgreSQL** pour les comptes et les données.
 
-La météo est disponible par ville et les paramètres nécessitent une calibration locale. Les économies d'eau et les effets sur les récoltes restent à mesurer. La comparaison numérique d'ETo ne constitue pas une validation des doses sur le terrain.
+La V1.5, testée localement en décembre 2026, ajoute un suivi des arrosages avec un bilan hydrique enregistré par parcelle. La démonstration sur des données fictives permet de comparer le bilan avant et après un arrosage. Le déploiement de cette version reste à venir.
+
+Le pilote terrain est en préparation. La météo par ville et les paramètres de sol et d’irrigation devront être confrontés aux observations des parcelles. Les économies d’eau et les effets sur les récoltes restent à mesurer.

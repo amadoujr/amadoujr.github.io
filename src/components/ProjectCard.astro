@@ -49,6 +49,18 @@ const contextIcon = {
     )}
   </div>
 
+  {data.cardImage && (
+    <div class="overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-bg)]">
+      <img
+        src={data.cardImage}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        class="aspect-video w-full object-contain motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.03]"
+      />
+    </div>
+  )}
+
   <p class="text-sm text-[var(--color-muted)] leading-relaxed line-clamp-3">
     {data.tagline}
   </p>
